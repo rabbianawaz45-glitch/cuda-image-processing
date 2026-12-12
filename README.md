@@ -4,7 +4,7 @@ Course: Parallel and Distributed Computing | Topic 02 | Track: GPU (CUDA)
 Group: Rabbia Nawaz (BITF24M506), Malaika Usman (BITF24M518), Laiba Hanif (BITF24M521), Sadia Nadeem (BITF24M523)
 
 Grayscale, 3x3 box blur and Sobel edge detection as CUDA kernels, compared against a sequential C++ CPU baseline.
-The final report is in `report/`.
+The final report (PDF and Word) is in the main folder of this repo.
 
 ## Key results (Tesla T4, Google Colab)
 - Kernel-only speedup over one CPU thread: 13x to 362x.
@@ -24,7 +24,6 @@ src/stb_impl.cpp        stb_image implementation
 scripts/make_test_images.py   generates test images
 scripts/plot_results.py       makes report plots              (B)
 results/                CSVs, plots and sample output images
-report/                 final report
 ```
 
 ## Conventions (everyone must follow, see include/common.h)
