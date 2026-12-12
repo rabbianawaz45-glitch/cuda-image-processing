@@ -11,7 +11,43 @@ The final report (PDF and Word) is in the main folder of this repo.
 - Speedup including host-device copies: 1.3x to 25x. Copies take 84-98% of GPU time.
 - Amdahl's law: the copies are the sequential bottleneck; every run reaches 84-98% of the speedup they allow.
 - All GPU outputs match the CPU within 1 grey level (blur and Sobel are identical).
+## Understanding Benchmark CSV Results
 
+The benchmark results are stored in CSV files inside the `results/` directory. These files contain performance measurements for different image-processing operations performed using the CPU and GPU.
+
+### CSV Columns Explanation
+
+| Column | Description |
+|---|---|
+| `image` | Name of the image being processed. |
+| `width` | Width of the input image in pixels. |
+| `height` | Height of the input image in pixels. |
+| `filter` | Image-processing operation being performed (grayscale, blur or Sobel). |
+| `cpu_ms` | Time taken by the CPU to process the image, in milliseconds. |
+| `h2d_ms` | Time required to transfer image data from host memory (CPU) to device memory (GPU). |
+| `kernel_ms` | Time taken by the GPU kernel to perform the image-processing operation. |
+| `d2h_ms` | Time required to transfer processed image data from GPU memory back to host memory. |
+| `gpu_total_ms` | Total GPU processing time, including memory transfers and kernel execution. |
+| `speedup_kernel` | Performance speedup of the GPU kernel compared to CPU execution. |
+| `speedup_total` | Performance speedup considering the total GPU time, including memory transfers. |
+| `max_diff` | Maximum absolute pixel-value difference between CPU and GPU outputs. |
+
+### Benchmark Files
+
+The `results/` directory contains the following benchmark datasets:
+
+- `sizes.csv`: Performance measurements for different image resolutions, ranging from 256×256 to 4096×4096.
+- `batch_1.csv`: Results for processing images with a batch size of 1.
+- `batch_10.csv`: Results for processing images with a batch size of 10.
+- `batch_50.csv`: Results for processing images with a batch size of 50.
+- `batch_100.csv`: Results for processing images with a batch size of 100.
+
+### Understanding the Measurements
+
+- A higher speedup value indicates better GPU performance compared to the CPU.
+- `speedup_kernel` measures kernel performance without including memory-transfer overhead.
+- `speedup_total` provides a more complete comparison by including memory-transfer time.
+- A `max_diff` value of 0 indicates identical CPU and GPU pixel values, while a value of 1 indicates a difference of only one pixel intensity level.
 ## Project structure
 ```
 include/common.h        shared contract: function signatures + rules (READ FIRST)
