@@ -45,7 +45,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::string in_dir = argv[1], csv_path = argv[2], save_dir;
-    int batch = -1, trials = 5;
+    int batch = -1, trials = 3;
     for (int i = 3; i < argc; i++) {
         std::string a = argv[i];
         if (a == "--batch" && i + 1 < argc)       batch = atoi(argv[++i]);
