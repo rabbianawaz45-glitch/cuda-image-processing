@@ -52,7 +52,10 @@ int main(int argc, char** argv) {
         else if (a == "--trials" && i + 1 < argc) trials = atoi(argv[++i]);
         else if (a == "--save" && i + 1 < argc)   save_dir = argv[++i];
     }
-
+if (trials <= 0) {
+    printf("Error: Number of trials must be greater than zero.\n");
+    return 1;
+}
     // ---- collect image files (sorted, optionally only the first N = batch size)
     std::vector<fs::path> files;
     for (auto& e : fs::directory_iterator(in_dir)) {
